@@ -1,70 +1,38 @@
-# Getting Started with Create React App
+# Inkflow
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Inkflow lets writers save unfinished work, return to an editor and publish posts for readers. The project demonstrates how a React interface can work with both browser storage and a lightweight Express API.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- Navigate between the dashboard, editor, post list and individual reading pages with React Router.
+- Save drafts in the current browser and reopen them later.
+- Publish posts through the API, filter the post list by author and delete posts.
+- Explore separate login and signup screens.
 
-### `npm start`
+## Run locally
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Install Node.js and npm. The root package includes both the frontend and server dependencies.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+```bash
+git clone https://github.com/bala-rmd/Inkflow.git
+cd Inkflow
+npm install
+node server/index.js
+```
 
-### `npm test`
+Keep the API running on port 5000. In a second terminal at the repository root, run `npm start` and open [Inkflow](http://localhost:3000).
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Try it
 
-### `npm run build`
+Save a short draft in the editor and refresh the page. Then publish a test post and open the post list. The editor saves drafts in local storage, while the Express server holds published posts in memory.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## REST API
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+| Resource | List | Create | Delete |
+| --- | --- | --- | --- |
+| Posts | `GET /api/blogs` | `POST /api/blogs` | `DELETE /api/blogs/:id` |
+| Drafts | `GET /api/drafts` | `POST /api/drafts` | `DELETE /api/drafts/:id` |
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Storage limits
 
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Restarting the API resets its in-memory data. Browser drafts stay on the same device and browser profile until local storage is cleared. The editor's local drafts and the API's draft collection are separate. Persistent database storage and server-side access controls would be useful next steps before a public launch.
