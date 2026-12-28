@@ -1,0 +1,337 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap');
+
+/* ===== UTILITIES & TOKENS ===== */
+:root {
+  --primary-font: 'Outfit', sans-serif;
+  --serif-font: 'Playfair Display', serif;
+  --body-font: 'Inter', sans-serif;
+  --text-primary: #121212;
+  --text-secondary: #555;
+  --accent: #000;
+  --bg-soft: #fcfcfc;
+  --transition-smooth: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ===== PAGE WRAPPER ===== */
+.readmore-container {
+  background: var(--bg-soft);
+  min-height: 100vh;
+}
+
+.reading-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 4px;
+  background: var(--accent);
+  z-index: 1000;
+  transition: width 0.1s ease-out;
+}
+
+.readmore-page {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== ASYMMETRICAL UNIQUE THEME ===== */
+.readmore-container.minimal-theme {
+  background: #ffffff;
+  padding: 0 5%;
+}
+
+.asymmetrical-content-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.unique-hero {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 60px;
+  align-items: center;
+  margin: 100px 0 80px;
+}
+
+.hero-text-block {
+  padding-left: 20px;
+}
+
+.hero-text-block .hero-title {
+  font-family: var(--serif-font);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  line-height: 1.05;
+  margin-bottom: 30px;
+  color: #000;
+  letter-spacing: -0.02em;
+}
+
+.hero-text-block .hero-meta {
+  color: #888;
+  font-family: var(--primary-font);
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.hero-image-block {
+  position: relative;
+  height: 550px;
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.hero-image-block img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-image-block:hover img {
+  transform: scale(1.05);
+}
+
+/* SIDE BAR & CONTENT SPLIT */
+.content-side-layout {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 40px;
+  margin-bottom: 100px;
+}
+
+.sidebar-meta {
+  position: relative;
+}
+
+.sticky-meta {
+  position: sticky;
+  top: 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.vertical-line {
+  width: 1px;
+  height: 100px;
+  background: #eee;
+  margin-left: 5px;
+}
+
+.sticky-meta .read-time {
+  font-family: var(--primary-font);
+  font-size: 13px;
+  font-weight: 600;
+  color: #000;
+  transform: rotate(-90deg) translateX(-45px);
+  transform-origin: left;
+  white-space: nowrap;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.share-mini-side {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 40px;
+}
+
+.share-icon-mini {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #f0f0f0;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: serif;
+  transition: all 0.3s ease;
+  font-size: 12px;
+}
+
+.share-icon-mini:hover {
+  background: #000;
+  color: #fff;
+  border-color: #000;
+}
+
+/* MAIN CONTENT */
+.main-content-area {
+  max-width: 760px;
+}
+
+.readmore-body {
+  font-family: var(--serif-font);
+  font-size: 21px;
+  line-height: 1.85;
+  color: #222;
+}
+
+.readmore-body p {
+  margin-bottom: 2rem;
+}
+
+/* FADE EFFECT */
+.content-truncated {
+  max-height: 600px;
+  overflow: hidden;
+  position: relative;
+}
+
+.readmore-fade-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 250px;
+  background: linear-gradient(to bottom, transparent, #ffffff 95%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 0 0 40px 0;
+}
+
+.continue-reading-btn {
+  background: #000;
+  color: #fff;
+  border: none;
+  padding: 14px 40px;
+  font-family: var(--primary-font);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.continue-reading-btn:hover {
+  background: #333;
+  padding-left: 50px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .unique-hero {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    margin: 60px 0 60px;
+  }
+  
+  .hero-image-block {
+    height: 400px;
+  }
+  
+  .content-side-layout {
+    grid-template-columns: 1fr;
+  }
+  
+  .sidebar-meta {
+    display: none;
+  }
+
+  .readmore-body {
+    font-size: 19px;
+  }
+}
+
+/* ===== FOOTER ACTIONS ===== */
+.article-footer {
+  margin-top: 60px;
+  padding-top: 30px;
+  border-top: 1px solid #f0f0f0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding-bottom: 100px;
+}
+
+.back-btn-premium {
+  background: transparent;
+  color: #000;
+  border: 1px solid #000;
+  padding: 10px 24px;
+  font-family: var(--primary-font);
+  font-weight: 600;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.back-btn-premium:hover {
+  background: #000;
+  color: #fff;
+}
+
+/* ===== FOOTER ACTIONS ===== */
+.article-footer {
+  margin-top: 60px;
+  padding-top: 30px;
+  border-top: 1px solid #f0f0f0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  max-width: 720px;
+  margin-inline: auto;
+}
+
+.back-btn-premium {
+  background: transparent;
+  color: #000;
+  border: 1px solid #000;
+  padding: 10px 24px;
+  border-radius: 4px;
+  font-family: var(--primary-font);
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.3s ease;
+}
+
+.back-btn-premium:hover {
+  background: #000;
+  color: #fff;
+}
+
+.share-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-family: var(--primary-font);
+  font-weight: 600;
+  color: #666;
+  font-size: 14px;
+}
+
+.share-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 4px;
+  border: 1px solid #eee;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: serif;
+}
+
+.share-icon:hover {
+  background: #f9f9f9;
+  border-color: #000;
+  transform: translateY(-2px);
+}
+
+

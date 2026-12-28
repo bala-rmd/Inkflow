@@ -1,0 +1,160 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "poppins", Arial, sans-serif;
+}
+
+body {
+  height: 100%;
+  font-family: 'poppins', sans-serif;
+  background: var(--bg-main);
+  color: var(--text-main);
+}
+
+#root {
+  height: 100%;
+}
+
+/* App layout */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Main content expands */
+.content {
+  flex: 1;
+}
+
+
+/* Blog List Container */
+.blog-list {
+  max-width: 100%;
+  margin: 40px auto 80px;
+  padding: 0 20px;
+
+  display: block;
+}
+
+.blog-list h2 {
+  text-align: center;
+  font-size: 32px;
+  margin-bottom: 40px;
+  color: #111;
+}
+.blog-list p {
+  text-align: center;
+  margin-top: 20px;
+  color: #555;
+  font-size: 16px;
+}
+
+
+.blog-card {
+  display: flex;
+  width: 100%;
+  gap: 20px;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 30px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.blog-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.12);
+}
+
+.blog-card img {
+  width: 220px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.blog-card-content {
+  flex: 1;
+}
+
+.blog-card-content h3 {
+  font-size: 22px;
+  margin-bottom: 10px;
+  color: #0f172a;
+}
+
+.blog-card-content p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #475569;
+  margin-bottom: 14px;
+}
+
+
+.blog-card-content button {
+  background: #000;
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.blog-card-content button:hover {
+  background: #1e293b;
+}
+.blog-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* Read More left, Delete right */
+  gap: 12px;
+  margin-top: 16px;
+}
+
+/* Make buttons same height */
+.blog-actions button {
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: none;
+  font-size: 14px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* Read More */
+.blog-actions button:first-child {
+  background: #000;
+  color: #fff;
+}
+
+/* Edit */
+.edit-btn {
+  background: #000;
+  color: #fff;
+}
+
+/* Delete */
+.delete-btn {
+  background: #000;
+  color: #fff;
+}
+
+@media (max-width: 768px) {
+  .blog-card {
+    flex-direction: column;
+  }
+
+  .blog-card img {
+    width: 100%;
+    height: 200px;
+  }
+
+  .blog-actions {
+    justify-content: space-between;
+  }
+}
