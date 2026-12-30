@@ -1,5 +1,6 @@
 import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
+import "./Login.css";
 
 export default function Signup() {
   const navigate = useNavigate();
@@ -42,91 +43,65 @@ export default function Signup() {
     navigate("/login");
   };
 
-  const inputClass =
-    "w-full border border-newsprint/30 bg-white/60 px-3.5 py-2.5 font-serif text-sm text-newsprint placeholder:italic placeholder:text-newsprint-muted/70 transition focus:border-newsprint focus:bg-white focus:outline-none";
-
-  const labelClass =
-    "mb-1.5 block font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-newsprint-muted";
-
   return (
-    <section className="flex min-h-[calc(100vh-140px)] items-center justify-center px-4 py-12 sm:px-6">
-      <main className="w-full max-w-md border border-newsprint/30 bg-white/55 p-7 sm:p-9">
-        <div className="border-b-2 border-newsprint pb-5 text-center">
-          <span className="font-sans text-[11px] font-bold uppercase tracking-[0.22em] text-crimson">
-            Pressroom Registry
-          </span>
-          <h1 className="mt-2 font-serif text-3xl font-bold text-newsprint sm:text-4xl">
-            Create account
-          </h1>
-          <p className="mt-1.5 font-serif text-sm italic text-newsprint-muted">
-            Start your writing journey today.
-          </p>
-        </div>
+    <div className="auth-container">
 
-        <form className="mt-6 space-y-4" onSubmit={handleSignup}>
-          <div>
-            <label htmlFor="fullName" className={labelClass}>
-              Full Name
-            </label>
+      <main className="auth-card">
+        <h1>Create account</h1>
+        <p className="subtitle">Start your writing journey today</p>
+
+        <form className="auth-form" onSubmit={handleSignup}>
+          <div className="form-group">
+            <label htmlFor="fullName">Full Name</label>
             <input
               id="fullName"
               required
               type="text"
               name="fullName"
-              className={inputClass}
+              className="auth-input"
               placeholder="Enter your full name"
               value={formData.fullName}
               onChange={handleChange}
             />
           </div>
 
-          <div>
-            <label htmlFor="email" className={labelClass}>
-              Email address
-            </label>
+          <div className="form-group">
+            <label htmlFor="email">Email address</label>
             <input
               id="email"
               required
               type="email"
               name="email"
-              className={inputClass}
+              className="auth-input"
               placeholder="Enter your email"
               value={formData.email}
               onChange={handleChange}
             />
           </div>
 
-          <div>
-            <label htmlFor="password" className={labelClass}>
-              Password
-            </label>
+          <div className="form-group">
+            <label htmlFor="password">Password</label>
             <input
               id="password"
               required
               type="password"
               name="password"
-              className={inputClass}
+              className="auth-input"
               placeholder="••••••••"
               value={formData.password}
               onChange={handleChange}
             />
           </div>
 
-          <button type="submit" className="btn-ink mt-2 w-full py-3">
-            Create account
-          </button>
+          <button type="submit" className="btn-primary">Create account</button>
+
         </form>
 
-        <p className="mt-6 border-t border-newsprint/20 pt-4 text-center font-serif text-sm text-newsprint-muted">
-          Already have an account?{" "}
-          <Link
-            to="/login"
-            className="font-semibold italic text-crimson underline-offset-4 hover:underline"
-          >
-            Sign in
-          </Link>
+        <p className="auth-footer">
+          Already have an account? <Link to="/login">Sign in</Link>
         </p>
       </main>
-    </section>
+    </div>
   );
 }
+  
