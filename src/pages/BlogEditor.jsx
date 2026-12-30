@@ -9,14 +9,17 @@ export default function BlogEditor() {
 
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
+  const [imageFile, setImageFile] = useState(null);
   const [imagePreview, setImagePreview] = useState(null);
   const [drafts, setDrafts] = useState([]);
   const [blogs, setBlogs] = useState([]);
 
   /* LOAD DATA */
   useEffect(() => {
-    const storedDrafts = JSON.parse(localStorage.getItem("drafts")) || [];
-    const storedBlogs = JSON.parse(localStorage.getItem("blogs")) || [];
+    const storedDrafts =
+      JSON.parse(localStorage.getItem("drafts")) || [];
+    const storedBlogs =
+      JSON.parse(localStorage.getItem("blogs")) || [];
 
     setDrafts(storedDrafts);
     setBlogs(storedBlogs);
@@ -24,7 +27,7 @@ export default function BlogEditor() {
     if (editingData) {
       setTitle(editingData.title || "");
       setContent(editingData.content || "");
-      setImagePreview(editingData.image || editingData.img || null);
+      setImagePreview(editingData.image || null);
     }
   }, [editingData]);
 
@@ -38,6 +41,7 @@ export default function BlogEditor() {
     };
     reader.readAsDataURL(file);
   };
+
 
   /* -------- SAVE DRAFT -------- */
   const saveDraft = () => {
@@ -54,7 +58,9 @@ export default function BlogEditor() {
 
     const updatedDrafts = [
       newDraft,
-      ...drafts.filter((d) => String(d.id) !== String(newDraft.id)),
+      ...drafts.filter(
+        (d) => String(d.id) !== String(newDraft.id)
+      ),
     ];
 
     setDrafts(updatedDrafts);
@@ -64,6 +70,8 @@ export default function BlogEditor() {
     navigate("/dashboard");
   };
 
+
+
   /* -------- DELETE DRAFT -------- */
   const deleteDraft = (id) => {
     const updated = drafts.filter((d) => d.id !== id);
@@ -71,17 +79,23 @@ export default function BlogEditor() {
     localStorage.setItem("drafts", JSON.stringify(updated));
   };
 
-  /* -------- DELETE POST -------- */
+  /*----------Delete Post---------*/
   const deletePost = () => {
     if (!editingData?.id) return;
 
     const confirmDelete = window.confirm(
       "Are you sure you want to delete this blog?"
     );
+
     if (!confirmDelete) return;
 
-    const existingBlogs = JSON.parse(localStorage.getItem("blogs")) || [];
-    const updatedBlogs = existingBlogs.filter((b) => b.id !== editingData.id);
+    const existingBlogs =
+      JSON.parse(localStorage.getItem("blogs")) || [];
+
+    const updatedBlogs = existingBlogs.filter(
+      (b) => b.id !== editingData.id
+    );
+
     localStorage.setItem("blogs", JSON.stringify(updatedBlogs));
 
     alert("Blog deleted 🗑️");
@@ -104,7 +118,11 @@ export default function BlogEditor() {
       isPublic: true,
     };
 
-    const updatedBlogs = [newBlog, ...blogs.filter((b) => b.id !== newBlog.id)];
+    const updatedBlogs = [
+      newBlog,
+      ...blogs.filter((b) => b.id !== newBlog.id),
+    ];
+
     localStorage.setItem("blogs", JSON.stringify(updatedBlogs));
     setBlogs(updatedBlogs);
 
@@ -117,172 +135,81 @@ export default function BlogEditor() {
     navigate("/blog");
   };
 
-  const wordCount = content.trim() ? content.trim().split(/\s+/).length : 0;
-  const readTime = Math.max(1, Math.ceil(wordCount / 200));
 
   return (
-    <section className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:py-12">
-      <header className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b-2 border-newsprint pb-5">
-        <div>
-          <span className="font-sans text-[11px] font-bold uppercase tracking-[0.22em] text-crimson">
-            Newsroom Composer
-          </span>
-          <h1 className="mt-1 font-serif text-3xl font-bold text-newsprint sm:text-4xl">
-            {editingData ? "Edit Edition" : "Blog Editor"}
-          </h1>
-        </div>
-        <div className="font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-newsprint-muted">
-          {wordCount} words · {readTime} min read
-        </div>
-      </header>
+    <div className="editor-container">
+      <h2>{editingData ? "Edit Blog" : "Blog Editor"}</h2>
 
-      {/* Main Editor Sheet */}
-      <div className="space-y-6 border border-newsprint/25 bg-white/55 p-6 sm:p-8">
-        <div>
-          <label
-            htmlFor="editorTitle"
-            className="mb-1.5 block font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-newsprint-muted"
-          >
-            Headline
-          </label>
-          <input
-            id="editorTitle"
-            placeholder="Give your story a compelling headline..."
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-            className="w-full border-b-2 border-newsprint/25 bg-transparent pb-2 font-serif text-2xl font-bold text-newsprint placeholder:italic placeholder:text-newsprint-muted/60 focus:border-newsprint focus:outline-none sm:text-3xl"
-          />
-        </div>
+      <input
+        placeholder="Blog Title"
+        value={title}
+        onChange={(e) => setTitle(e.target.value)}
+      />
 
-        <div>
-          <label
-            htmlFor="editorImage"
-            className="mb-1.5 block font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-newsprint-muted"
-          >
-            Cover Photograph
-          </label>
-          <div className="border border-dashed border-newsprint/40 bg-paper/70 p-4">
-            <input
-              id="editorImage"
-              type="file"
-              accept="image/*"
-              onChange={handleImageChange}
-              className="w-full font-sans text-xs text-newsprint-muted file:mr-4 file:border file:border-newsprint file:bg-newsprint file:px-4 file:py-2 file:font-sans file:text-[11px] file:font-semibold file:uppercase file:tracking-[0.14em] file:text-paper hover:file:bg-crimson hover:file:border-crimson"
-            />
-          </div>
+      <input type="file" accept="image/*" onChange={handleImageChange} />
 
-          {imagePreview && (
-            <div className="mt-4 border border-newsprint/30 bg-paper p-2">
-              <img
-                src={imagePreview}
-                alt="Preview"
-                className="max-h-64 w-full object-cover object-center"
-              />
+      {imagePreview && (
+        <img
+          src={imagePreview}
+          alt="Preview"
+          style={{
+            width: "100%",
+            maxHeight: "250px",
+            objectFit: "cover",
+            borderRadius: "10px",
+            marginBottom: "15px",
+          }}
+        />
+      )}
+
+
+      <textarea
+        placeholder="Write content..."
+        value={content}
+        onChange={(e) => setContent(e.target.value)}
+      />
+
+      <div className="editor-actions">
+        <button className="save-draft" onClick={saveDraft} style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
+          <i className="fa-solid fa-floppy-disk"></i> Save Draft
+        </button>
+        <button className="publish" onClick={publishBlog} style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
+          <i className="fa-solid fa-paper-plane"></i> Publish
+        </button>
+      </div>
+
+      {editingData && (
+        <button onClick={deletePost} style={{ color: "white", border: "none", background: "#000000", cursor: "pointer", padding: "10px 15px", marginLeft: "35px", display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
+          <i className="fa-solid fa-trash-can"></i> Delete Blog
+        </button>
+      )}
+      {/* DRAFT LIST */}
+
+      <h3>Drafts</h3>
+      {drafts.length === 0 ? (
+        <p>No drafts available</p>
+      ) : (
+        drafts.map((d) => (
+          <div key={d.id} className="task">
+            <span>{d.title || "Untitled Draft"}</span>
+
+            <div className="actions">
+              <button onClick={() => navigate("/blog-editor", { state: d })}>
+                Edit
+              </button>
+              <button onClick={() => deleteDraft(d.id)}>
+                Delete
+              </button>
             </div>
-          )}
-        </div>
-
-        <div>
-          <label
-            htmlFor="editorContent"
-            className="mb-1.5 block font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-newsprint-muted"
-          >
-            Manuscript Body
-          </label>
-          <textarea
-            id="editorContent"
-            rows="9"
-            placeholder="Write your essay here..."
-            value={content}
-            onChange={(e) => setContent(e.target.value)}
-            className="w-full resize-y border border-newsprint/25 bg-white/60 p-4 font-serif text-base leading-relaxed text-newsprint placeholder:italic placeholder:text-newsprint-muted/70 focus:border-newsprint focus:bg-white focus:outline-none sm:text-lg"
-          />
-        </div>
-
-        <div className="flex flex-wrap items-center gap-3 border-t border-newsprint/20 pt-5">
-          <button type="button" onClick={saveDraft} className="btn-ink gap-2">
-            <i className="fa-solid fa-floppy-disk text-[10px]" aria-hidden="true"></i>
-            Save Draft
-          </button>
-
-          <button
-            type="button"
-            onClick={publishBlog}
-            className="btn-coral gap-2"
-          >
-            <i className="fa-solid fa-paper-plane text-[10px]" aria-hidden="true"></i>
-            Publish
-          </button>
-
-          {editingData && (
-            <button
-              type="button"
-              onClick={deletePost}
-              className="btn-outline-ink gap-2 border-crimson text-crimson hover:bg-crimson hover:text-paper"
-            >
-              <i className="fa-solid fa-trash-can text-[10px]" aria-hidden="true"></i>
-              Delete Blog
-            </button>
-          )}
-
-          <button
-            type="button"
-            onClick={() => navigate("/dashboard")}
-            className="btn-outline-ink gap-2 sm:ml-auto"
-          >
-            <i className="fa-solid fa-arrow-left text-[10px]" aria-hidden="true"></i>
-            Back to Desk
-          </button>
-        </div>
-      </div>
-
-      {/* DRAFT LEDGER */}
-      <div className="mt-10 border border-newsprint/25 bg-white/45 p-6">
-        <div className="flex items-center justify-between border-b border-newsprint/25 pb-3">
-          <h3 className="font-serif text-xl font-bold text-newsprint">
-            Saved Drafts
-          </h3>
-          <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-newsprint-muted">
-            {drafts.length} {drafts.length === 1 ? "draft" : "drafts"}
-          </span>
-        </div>
-
-        {drafts.length === 0 ? (
-          <p className="py-6 text-center font-serif text-sm italic text-newsprint-muted">
-            No drafts available.
-          </p>
-        ) : (
-          <div className="divide-y divide-newsprint/20">
-            {drafts.map((d) => (
-              <div
-                key={d.id}
-                className="flex flex-wrap items-center justify-between gap-3 py-3.5"
-              >
-                <span className="font-serif text-base font-semibold text-newsprint">
-                  {d.title || "Untitled Draft"}
-                </span>
-
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => navigate("/blog-editor", { state: d })}
-                    className="btn-outline-ink px-3.5 py-1.5"
-                  >
-                    Edit
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => deleteDraft(d.id)}
-                    className="btn-coral px-3.5 py-1.5"
-                  >
-                    Delete
-                  </button>
-                </div>
-              </div>
-            ))}
           </div>
-        )}
-      </div>
-    </section>
+        ))
+      )}
+
+
+
+      <button className="back-dashboard" type="button" onClick={() => navigate("/dashboard")} style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '8px', color: 'white', background: 'black', padding: '10px 20px', borderRadius: '8px', border: 'none', cursor: 'pointer' }}>
+        <i className="fa-solid fa-arrow-left"></i> Back to Dashboard
+      </button>
+    </div>
   );
 }
