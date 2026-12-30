@@ -1,20 +1,46 @@
-/* RESET */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: "poppins", Arial, sans-serif;
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-main: #f5efe3;
+    --text-main: #1c1917;
+  }
+
+  html,
+  body {
+    height: 100%;
+    font-family: "Poppins", Arial, sans-serif;
+    background: var(--bg-main);
+    color: var(--text-main);
+  }
+
+  #root {
+    height: 100%;
+  }
 }
 
-body {
-  height: 100%;
-  font-family: 'poppins', sans-serif;
-  background: var(--bg-main);
-  color: var(--text-main);
-}
+@layer components {
+  .btn-ink {
+    @apply inline-flex items-center justify-center border border-newsprint bg-newsprint px-6 py-2.5 font-sans text-xs font-semibold uppercase tracking-[0.16em] text-paper transition hover:border-crimson hover:bg-crimson;
+  }
 
-#root {
-  height: 100%;
+  .btn-coral {
+    @apply inline-flex items-center justify-center border border-crimson bg-crimson px-5 py-2.5 font-sans text-xs font-semibold uppercase tracking-[0.16em] text-paper transition hover:border-crimson-dark hover:bg-crimson-dark;
+  }
+
+  .btn-outline-ink {
+    @apply inline-flex items-center justify-center border border-newsprint/40 bg-white/40 px-5 py-2.5 font-sans text-xs font-semibold uppercase tracking-[0.16em] text-newsprint transition hover:border-newsprint hover:bg-white/80;
+  }
+
+  .card-surface {
+    @apply border border-newsprint/25 bg-white/45 p-6 transition-colors duration-200 hover:border-newsprint;
+  }
+
+  .paper-canvas {
+    @apply bg-paper bg-[radial-gradient(rgba(28,25,23,0.045)_1px,transparent_0)] [background-size:18px_18px] text-newsprint;
+  }
 }
 
 /* App layout */
